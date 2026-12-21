@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabinet Paint Calculator — How Much Paint for Kitchen Cabinets?</title>
+<meta name="description" content="Free cabinet paint calculator: enter doors and drawer fronts to get paint and primer in gallons, quarts or litres — both sides of doors, frames, coats, spray waste and cost included.">
+<link rel="canonical" href="https://cabinetpaintcalculator.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cabinet Paint Calculator — How Much Paint for Kitchen Cabinets?">
+<meta property="og:description" content="Free cabinet paint calculator: enter doors and drawer fronts to get paint and primer in gallons, quarts or litres — both sides of doors, frames, coats, spray waste and cost included.">
+<meta property="og:url" content="https://cabinetpaintcalculator.github.io/">
+<meta property="og:site_name" content="Cabinet Paint Calculator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cabinet Paint Calculator — How Much Paint for Kitchen Cabinets?">
+<meta name="twitter:description" content="Free cabinet paint calculator: enter doors and drawer fronts to get paint and primer in gallons, quarts or litres — both sides of doors, frames, coats, spray waste and cost included.">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much paint do I need for kitchen cabinets?", "acceptedAnswer": {"@type": "Answer", "text": "A typical kitchen with 20 doors and 8 drawer fronts, painted on both sides of the doors with two coats, needs about 0.96 gallons of cabinet paint \u2014 so buy 1 gallon \u2014 plus about 0.56 gallons of primer, which is 3 quarts. Smaller kitchens often need just 2\u20133 quarts of paint; large kitchens with 30 or more doors can need 1.5 gallons or more. Enter your own door and drawer counts in the calculator above for your exact figure."}}, {"@type": "Question", "name": "How many quarts of paint for kitchen cabinets?", "acceptedAnswer": {"@type": "Answer", "text": "Most average kitchens take 3\u20134 quarts (one gallon) of cabinet enamel for two coats including both sides of the doors, plus 2\u20133 quarts of bonding primer for one coat. A small kitchen with around 12 doors may only need 2 quarts of paint. Because cabinet paint is sold in quarts and gallons, the calculator rounds your exact amount up to the cheapest gallon-and-quart combination to buy."}}, {"@type": "Question", "name": "Do I need to paint both sides of cabinet doors?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in almost every case. The inside face of the door is visible every time the cabinet is opened, and leaving it the old colour looks unfinished and can affect how the door handles moisture. Painting both sides roughly doubles the door area, which is the single biggest factor in how much paint you need \u2014 it is why estimates that only count door fronts come up short."}}, {"@type": "Question", "name": "How much primer do I need for kitchen cabinets?", "acceptedAnswer": {"@type": "Answer", "text": "One coat of bonding primer over the same area as your paint usually takes about half the volume of two coats of paint, because primer is a single coat. For the 20-door example kitchen that is about 0.56 gallons, so buy 3 quarts. Very dark or stained wood being painted white may need a second primer coat \u2014 use the primer coats field to check that amount."}}, {"@type": "Question", "name": "What coverage should I use for cabinet paint?", "acceptedAnswer": {"@type": "Answer", "text": "Cabinet enamels typically cover about 350\u2013450 square feet per gallon (roughly 8.6\u201311 m\u00b2 per litre) per coat on a smooth, primed surface, and bonding primers about 300\u2013400 square feet per gallon. The calculator starts at a cautious 350 sq ft/gal for paint and 300 for primer. Always check the coverage printed on your own can and type that figure in for the closest estimate."}}, {"@type": "Question", "name": "How much extra paint does spraying use?", "acceptedAnswer": {"@type": "Answer", "text": "Spraying cabinets gives the smoothest finish but wastes more paint to overspray \u2014 plan on roughly 25\u201340% extra compared with brush and roller work, which wastes only about 5%. The calculator's application method switch applies 30% waste for a sprayer and 5% for brush/roller, and you can edit the percentage to match your setup."}}, {"@type": "Question", "name": "How much paint for cabinets going from dark wood to white?", "acceptedAnswer": {"@type": "Answer", "text": "Plan on a stain-blocking bonding primer plus three coats of white enamel instead of two. That is 50% more topcoat than a same-colour refresh: the 20-door example kitchen rises from about 0.96 gallons to about 1.44 gallons, so you would buy 1 gallon plus 2 quarts. Set coats to 3 in the calculator to see your own number."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Cabinet Paint <strong>Calculator</strong></span></a>
+<nav class="main-nav" aria-label="Main">
+<a href="index.html">Calculator</a><a href="how-much-paint-for-kitchen-cabinets.html">How Much Paint?</a><a href="cabinet-paint-coverage-chart.html">Coverage Chart</a><a href="primer-for-kitchen-cabinets.html">Primer Guide</a><a href="spray-vs-brush-cabinet-paint.html">Spray vs Brush</a><a href="cabinet-paint-cost.html">Cost Guide</a>
+</nav>
+</header>
+<main>
+
+<section class="hero">
+<h1>Cabinet Paint Calculator</h1>
+<p>Work out exactly how much paint — and primer — you need for kitchen cabinets, in gallons and quarts or litres. Count your doors and drawer fronts, and the calculator does the rest, including both sides of every door.</p>
+</section>
+<div style="text-align:center;margin-top:18px">
+<div class="toggle" role="group" aria-label="Units">
+<button type="button" id="btn-us" class="active">US (inches / quarts)</button>
+<button type="button" id="btn-metric">Metric (cm / litres)</button>
+</div>
+</div>
+<div class="calc-grid">
+<section class="shaker" aria-label="Calculator inputs">
+<fieldset><legend>Your cabinets</legend>
+<div class="row">
+<div><label for="doors">Number of cabinet doors</label><input id="doors" type="number" min="0" step="1" value="20"></div>
+<div><label for="drawers">Number of drawer fronts</label><input id="drawers" type="number" min="0" step="1" value="8"></div>
+</div>
+<div class="row">
+<div><label for="doorW">Average door width (<span class="len-unit">in</span>)</label><input id="doorW" type="number" min="0" step="0.5" value="15"></div>
+<div><label for="doorH">Average door height (<span class="len-unit">in</span>)</label><input id="doorH" type="number" min="0" step="0.5" value="30"></div>
+</div>
+<div class="row">
+<div><label for="drawerW">Average drawer front width (<span class="len-unit">in</span>)</label><input id="drawerW" type="number" min="0" step="0.5" value="24"></div>
+<div><label for="drawerH">Average drawer front height (<span class="len-unit">in</span>)</label><input id="drawerH" type="number" min="0" step="0.5" value="6"></div>
+</div>
+<label for="sides">Door sides to paint</label>
+<select id="sides"><option value="2" selected>Both sides (recommended)</option><option value="1">Fronts only</option></select>
+<div class="row">
+<div><label for="framePct">Face frames &amp; end panels allowance (%)</label><input id="framePct" type="number" min="0" step="1" value="20"></div>
+<div><label for="extraArea">Extra paintable area (<span class="area-unit">sq ft</span>)</label><input id="extraArea" type="number" min="0" step="1" value="0"></div>
+</div>
+<p class="note">Use extra area for island backs, open shelving or cabinet interiors if you are painting those too.</p>
+</fieldset>
+<fieldset><legend>Paint</legend>
+<div class="row">
+<div><label for="coats">Paint coats</label><input id="coats" type="number" min="0" step="1" value="2"></div>
+<div><label for="coverage">Paint coverage (<span class="cov-unit">sq ft per gallon</span>)</label><input id="coverage" type="number" min="0" step="1" value="350"></div>
+</div>
+<label for="method">Application method</label>
+<select id="method"><option value="5" selected>Brush &amp; roller (5% waste)</option><option value="30">Sprayer (30% overspray waste)</option></select>
+<div class="row">
+<div><label for="wastePct">Waste / overspray allowance (%)</label><input id="wastePct" type="number" min="0" step="1" value="5"></div>
+<div><label for="price">Paint price per <span class="price-unit">quart</span> (optional)</label><input id="price" type="number" min="0" step="0.01" value="" placeholder="e.g. 28"></div>
+</div>
+</fieldset>
+<fieldset><legend>Primer</legend>
+<label class="check"><input id="primerOn" type="checkbox" checked> Include bonding primer (recommended)</label>
+<div class="row">
+<div><label for="primerCoats">Primer coats</label><input id="primerCoats" type="number" min="0" step="1" value="1"></div>
+<div><label for="primerCoverage">Primer coverage (<span class="cov-unit">sq ft per gallon</span>)</label><input id="primerCoverage" type="number" min="0" step="1" value="300"></div>
+</div>
+<label for="primerPrice">Primer price per <span class="price-unit">quart</span> (optional, defaults to paint price)</label>
+<input id="primerPrice" type="number" min="0" step="0.01" value="" placeholder="optional">
+</fieldset>
+</section>
+<section class="shaker results" aria-label="Results" aria-live="polite">
+<h2>What to buy</h2>
+<p class="note" style="margin:0">Cabinet paint</p>
+<div class="result-big" id="paint-buy">1 gallon</div>
+<p class="note" id="paint-exact"></p>
+<p class="note" style="margin:14px 0 0">Primer</p>
+<div class="result-big" id="primer-buy">3 quarts</div>
+<p class="note" id="primer-exact"></p>
+<table>
+<tr><td>Paintable area per coat</td><td id="r-area"></td></tr>
+<tr><td>Doors</td><td id="r-doors"></td></tr>
+<tr><td>Drawer fronts</td><td id="r-drawers"></td></tr>
+<tr><td>Face frames &amp; ends allowance</td><td id="r-frames"></td></tr>
+<tr><td>Extra area</td><td id="r-extra"></td></tr>
+<tr id="cost-row" style="display:none"><td>Estimated material cost</td><td id="r-cost"></td></tr>
+</table>
+<p class="note">Rounded up to whole cans you can actually buy. Having a little left over is deliberate — it covers touch-ups and the odd extra coat on a door that did not hide.</p>
+</section>
+</div>
+
+<section>
+<h2>How much paint for kitchen cabinets? The short answer</h2>
+<p>For an average kitchen — around 20 doors and 8 drawer fronts, doors painted on both sides, two coats of cabinet enamel — you need about <strong>0.96 gallons of paint, so buy 1 gallon</strong>, plus about <strong>0.56 gallons of bonding primer, so buy 3 quarts</strong>. That is the example pre-filled in the calculator above. A small kitchen with 12 doors usually gets away with 2–3 quarts of paint, while a large kitchen with 30-plus doors, tall pantry units and an island can need 1.5 gallons or more. The honest answer always depends on your door count, which is why this cabinet paint calculator starts from your actual doors and drawers rather than a vague &ldquo;per kitchen&rdquo; guess.</p>
+<p>Most online estimates go wrong in the same three places: they count only the front of each door, they forget the face frames and exposed end panels, and they ignore waste. This calculator fixes all three — doors default to both sides, a 20% allowance covers frames and ends, and brush/roller or sprayer waste is built in — so the number you take to the shop is the number you actually need.</p>
+
+<h2>The formula behind the calculator</h2>
+<div class="callout">
+<p><strong>Door area</strong> = doors &times; door width &times; door height &divide; 144 &times; sides painted<br>
+<strong>Drawer area</strong> = drawer fronts &times; width &times; height &divide; 144<br>
+<strong>Paintable area per coat</strong> = (doors + drawers) &times; 1.20 for face frames and ends, plus any extra area<br>
+<strong>Paint needed</strong> = area &times; coats &divide; coverage per gallon &times; (1 + waste %)</p>
+</div>
+<p>Worked example, matching the pre-filled calculator: 20 doors at 15&times;30 inches painted on both sides is 20 &times; 450 &divide; 144 &times; 2 = 125 sq ft. Eight drawer fronts at 24&times;6 inches add 8 sq ft. Together that is 133 sq ft, and the 20% face-frame and end-panel allowance brings it to <strong>159.6 sq ft per coat</strong>. Two coats at 350 sq ft per gallon with 5% waste is 159.6 &times; 2 &divide; 350 &times; 1.05 = <strong>0.96 gallons — buy 1 gallon</strong>. One coat of primer at 300 sq ft per gallon is 159.6 &divide; 300 &times; 1.05 = <strong>0.56 gallons — buy 3 quarts</strong>. In metric, the same kitchen is about 14.8 m² per coat, needing roughly 3.6 litres of paint and 2.1 litres of primer.</p>
+
+<h2>How to count your doors and drawers</h2>
+<p>Walk around the kitchen and count every door, including the small ones over the fridge, corner units, pantry doors and any island doors. Count each drawer front separately — do not count the drawer box, just the front you see. If a few doors are much bigger than the rest, such as tall larder doors, measure one typical door and adjust the average size in the calculator, or add the difference using the extra area field. Standard wall-cabinet doors are roughly 12–18 inches wide and 30–42 inches tall; base doors are usually 12–24 inches wide and about 24–30 inches tall. The 15&times;30 inch default is a fair average for a mixed kitchen. Drawer fronts are commonly 12–36 inches wide and 5–10 inches tall, hence the 24&times;6 inch default.</p>
+<div class="warn"><p><strong>Both sides warning:</strong> painting only the fronts halves the door area and is the fastest way to run out of paint mid-job. The inside of the door shows every time the cabinet opens. Unless you are deliberately leaving interiors in the original finish, keep &ldquo;both sides&rdquo; selected.</p></div>
+
+<h2>Cabinet paint coverage by paint type</h2>
+<p>Coverage varies by product, so treat these as planning ranges and always check your own can. The calculator starts at the cautious end so you do not come up short.</p>
+<table class="data">
+<tr><th>Product type</th><th>Typical coverage per coat</th><th>Metric</th><th>Notes</th></tr>
+<tr><td>Waterborne alkyd / urethane cabinet enamel</td><td>350–450 sq ft/gal</td><td>8.6–11 m²/L</td><td>The usual choice for cabinets; hard, washable finish</td></tr>
+<tr><td>Acrylic cabinet &amp; trim paint</td><td>350–400 sq ft/gal</td><td>8.6–9.8 m²/L</td><td>Faster recoat, slightly softer than urethane enamels</td></tr>
+<tr><td>Bonding primer</td><td>300–400 sq ft/gal</td><td>7.4–9.8 m²/L</td><td>Calculator default 300 sq ft/gal — first coat on bare or glossy surfaces drinks more</td></tr>
+<tr><td>Shellac / stain-blocking primer</td><td>300–400 sq ft/gal</td><td>7.4–9.8 m²/L</td><td>For tannin bleed from oak and dark stain under white paint</td></tr>
+<tr><td>Chalk / mineral paint</td><td>250–350 sq ft/gal</td><td>6.1–8.6 m²/L</td><td>Thicker, often needs a protective topcoat as well</td></tr>
+</table>
+<p>For a deeper dive, see our <a href="cabinet-paint-coverage-chart.html">cabinet paint coverage chart</a>, which converts door counts directly into quarts and litres.</p>
+
+<h2>Small, average and large kitchens at a glance</h2>
+<table class="data">
+<tr><th>Kitchen size</th><th>Doors / drawers</th><th>Area per coat</th><th>Paint (2 coats)</th><th>Primer (1 coat)</th></tr>
+<tr><td>Small / galley</td><td>12 doors, 4 drawers</td><td>~95 sq ft</td><td>0.57 gal — buy 3 quarts</td><td>0.33 gal — buy 2 quarts</td></tr>
+<tr><td>Average</td><td>20 doors, 8 drawers</td><td>159.6 sq ft</td><td>0.96 gal — buy 1 gallon</td><td>0.56 gal — buy 3 quarts</td></tr>
+<tr><td>Large / with island</td><td>32 doors, 12 drawers</td><td>~255 sq ft</td><td>1.53 gal — buy 1 gal + 3 quarts</td><td>0.89 gal — buy 1 gallon</td></tr>
+</table>
+<p>These rows use the same defaults as the calculator: 15&times;30 inch doors on both sides, 24&times;6 inch drawer fronts, 20% for frames and ends, 350 sq ft/gal paint coverage, 300 sq ft/gal primer and 5% brush/roller waste. Spraying, three coats for a dark-to-white change, or painting cabinet interiors will push every row up — adjust the fields above and watch the buy quantities change.</p>
+
+<h2>Common mistakes that leave you short of paint</h2>
+<ul>
+<li><strong>Counting door fronts only.</strong> Both sides roughly doubles the door area; it is the biggest single factor.</li>
+<li><strong>Forgetting face frames and end panels.</strong> The frames between doors, exposed cabinet ends and island backs add around a fifth more area — that is the 20% allowance.</li>
+<li><strong>Using wall-paint coverage.</strong> Cabinet enamels are thicker than wall paint and cover less per gallon; use 350 sq ft/gal unless your can says otherwise.</li>
+<li><strong>Ignoring overspray.</strong> A sprayer wastes roughly 30% of the paint into the air and masking. See <a href="spray-vs-brush-cabinet-paint.html">spray vs brush</a> for the trade-off.</li>
+<li><strong>Skipping primer in the budget.</strong> Primer is a separate purchase of 2–3 quarts for most kitchens. Our <a href="primer-for-kitchen-cabinets.html">primer guide</a> explains which type to buy.</li>
+<li><strong>Two coats assumed for white over dark wood.</strong> Plan three topcoats, or a second primer coat, for a big colour change.</li>
+</ul>
+<div class="warn"><p><strong>Safety note:</strong> homes built before 1978 may have lead paint on cabinets. Test before sanding, and follow local guidance for lead-safe work if the test is positive.</p></div>
+
+<h2>Guides to plan the whole job</h2>
+<div class="cards">
+<div class="card"><h3><a href="how-much-paint-for-kitchen-cabinets.html">How Much Paint for Kitchen Cabinets?</a></h3><p>The full step-by-step method, with examples for small, average and large kitchens.</p></div>
+<div class="card"><h3><a href="cabinet-paint-coverage-chart.html">Cabinet Paint Coverage Chart</a></h3><p>Door-count tables in quarts, gallons and litres, plus coverage by paint type.</p></div>
+<div class="card"><h3><a href="primer-for-kitchen-cabinets.html">Primer for Kitchen Cabinets</a></h3><p>Bonding vs stain-blocking primer, how much you need, and when two coats pay off.</p></div>
+<div class="card"><h3><a href="spray-vs-brush-cabinet-paint.html">Spray vs Brush Cabinet Paint</a></h3><p>Finish quality, overspray waste, cost and time compared honestly.</p></div>
+<div class="card"><h3><a href="cabinet-paint-cost.html">Cabinet Paint Cost</a></h3><p>What the paint, primer and supplies actually cost, and where people overspend.</p></div>
+</div>
+
+<h2>Frequently asked questions</h2>
+<h3>How much paint do I need for kitchen cabinets?</h3><p>A typical kitchen with 20 doors and 8 drawer fronts, painted on both sides of the doors with two coats, needs about 0.96 gallons of cabinet paint — so buy 1 gallon — plus about 0.56 gallons of primer, which is 3 quarts. Smaller kitchens often need just 2–3 quarts of paint; large kitchens with 30 or more doors can need 1.5 gallons or more. Enter your own door and drawer counts in the calculator above for your exact figure.</p>
+<h3>How many quarts of paint for kitchen cabinets?</h3><p>Most average kitchens take 3–4 quarts (one gallon) of cabinet enamel for two coats including both sides of the doors, plus 2–3 quarts of bonding primer for one coat. A small kitchen with around 12 doors may only need 2 quarts of paint. Because cabinet paint is sold in quarts and gallons, the calculator rounds your exact amount up to the cheapest gallon-and-quart combination to buy.</p>
+<h3>Do I need to paint both sides of cabinet doors?</h3><p>Yes, in almost every case. The inside face of the door is visible every time the cabinet is opened, and leaving it the old colour looks unfinished and can affect how the door handles moisture. Painting both sides roughly doubles the door area, which is the single biggest factor in how much paint you need — it is why estimates that only count door fronts come up short.</p>
+<h3>How much primer do I need for kitchen cabinets?</h3><p>One coat of bonding primer over the same area as your paint usually takes about half the volume of two coats of paint, because primer is a single coat. For the 20-door example kitchen that is about 0.56 gallons, so buy 3 quarts. Very dark or stained wood being painted white may need a second primer coat — use the primer coats field to check that amount.</p>
+<h3>What coverage should I use for cabinet paint?</h3><p>Cabinet enamels typically cover about 350–450 square feet per gallon (roughly 8.6–11 m² per litre) per coat on a smooth, primed surface, and bonding primers about 300–400 square feet per gallon. The calculator starts at a cautious 350 sq ft/gal for paint and 300 for primer. Always check the coverage printed on your own can and type that figure in for the closest estimate.</p>
+<h3>How much extra paint does spraying use?</h3><p>Spraying cabinets gives the smoothest finish but wastes more paint to overspray — plan on roughly 25–40% extra compared with brush and roller work, which wastes only about 5%. The calculator's application method switch applies 30% waste for a sprayer and 5% for brush/roller, and you can edit the percentage to match your setup.</p>
+<h3>How much paint for cabinets going from dark wood to white?</h3><p>Plan on a stain-blocking bonding primer plus three coats of white enamel instead of two. That is 50% more topcoat than a same-colour refresh: the 20-door example kitchen rises from about 0.96 gallons to about 1.44 gallons, so you would buy 1 gallon plus 2 quarts. Set coats to 3 in the calculator to see your own number.</p>
+</section>
+<script>
+
+//CALC-START
+function _n(v){v=parseFloat(v);return (isFinite(v)&&v>0)?v:0;}
+function buyUS(gal){
+  gal=_n(gal);
+  if(gal<=0)return{quarts:0,gallons:0,extraQuarts:0,label:"0 quarts"};
+  var q=Math.ceil(gal*4-1e-9),g=Math.floor(q/4),r=q%4,parts=[];
+  if(g>0)parts.push(g+(g===1?" gallon":" gallons"));
+  if(r>0)parts.push(r+(r===1?" quart":" quarts"));
+  return{quarts:q,gallons:g,extraQuarts:r,label:parts.join(" + ")};
+}
+function buyMetric(litres){
+  litres=_n(litres);
+  if(litres<=0)return{litres:0,tins:[],label:"0 L"};
+  var sizes=[5,2.5,1,0.75],best=null;
+  var max=[Math.ceil(litres/5)+1,Math.ceil(litres/2.5)+1,Math.ceil(litres/1)+1,Math.ceil(litres/0.75)+1];
+  for(var a=0;a<=max[0];a++)for(var b=0;b<=max[1];b++)for(var c=0;c<=max[2];c++)for(var d=0;d<=max[3];d++){
+    var counts=[a,b,c,d],total=a*5+b*2.5+c*1+d*0.75,n=a+b+c+d;
+    if(total<litres-1e-9||n===0||n>Math.max(3,Math.ceil(litres/5)+2))continue;
+    var over=total-litres,score=over+0.4*n;
+    if(!best||score<best.score-1e-9)
+      best={over:over,score:score,n:n,counts:counts,total:total};
+  }
+  var parts=[];
+  for(var i=0;i<4;i++)if(best.counts[i]>0)parts.push(best.counts[i]+" \u00d7 "+sizes[i]+" L");
+  return{litres:best.total,tins:best.counts,label:parts.join(" + ")};
+}
+function computeCabinetPaint(i){
+  var divisor=(i.system==="metric")?10000:144;
+  var doorsArea=_n(i.doors)*_n(i.doorW)*_n(i.doorH)/divisor*(_n(i.sides)||1);
+  var drawersArea=_n(i.drawers)*_n(i.drawerW)*_n(i.drawerH)/divisor;
+  var framesArea=(doorsArea+drawersArea)*_n(i.framePct)/100;
+  var extraArea=_n(i.extraArea);
+  var area=doorsArea+drawersArea+framesArea+extraArea;
+  var waste=1+_n(i.wastePct)/100;
+  var paintExact=_n(i.coverage)>0?area*_n(i.coats)/_n(i.coverage)*waste:0;
+  var primerExact=(i.primerOn&&_n(i.primerCoverage)>0)?area*_n(i.primerCoats)/_n(i.primerCoverage)*waste:0;
+  var paintBuy,primerBuy,cost=null;
+  if(i.system==="metric"){
+    paintBuy=buyMetric(paintExact);primerBuy=buyMetric(primerExact);
+    if(_n(i.price)>0)cost=paintBuy.litres*_n(i.price)+primerBuy.litres*(_n(i.primerPrice)>0?_n(i.primerPrice):_n(i.price));
+  }else{
+    paintBuy=buyUS(paintExact);primerBuy=buyUS(primerExact);
+    if(_n(i.price)>0)cost=paintBuy.quarts*_n(i.price)+primerBuy.quarts*(_n(i.primerPrice)>0?_n(i.primerPrice):_n(i.price));
+  }
+  return{doorsArea:doorsArea,drawersArea:drawersArea,framesArea:framesArea,extraArea:extraArea,
+    area:area,paintExact:paintExact,primerExact:primerExact,paintBuy:paintBuy,primerBuy:primerBuy,cost:cost};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={computeCabinetPaint:computeCabinetPaint,buyUS:buyUS,buyMetric:buyMetric};}
+//CALC-END
+
+var system="us";
+var F=["doors","drawers","doorW","doorH","drawerW","drawerH","sides","framePct","extraArea","coats","coverage","wastePct","price","primerCoats","primerCoverage","primerPrice"];
+function val(id){return document.getElementById(id).value;}
+function fmt(x,d){x=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return (x===0?0:x).toFixed(d);}
+function update(){
+  var r=computeCabinetPaint({system:system,doors:val("doors"),drawers:val("drawers"),
+    doorW:val("doorW"),doorH:val("doorH"),sides:val("sides"),drawerW:val("drawerW"),drawerH:val("drawerH"),
+    framePct:val("framePct"),extraArea:val("extraArea"),coats:val("coats"),coverage:val("coverage"),
+    wastePct:val("wastePct"),price:val("price"),primerOn:document.getElementById("primerOn").checked,
+    primerCoats:val("primerCoats"),primerCoverage:val("primerCoverage"),primerPrice:val("primerPrice")});
+  var au=system==="metric"?" m\u00b2":" sq ft";
+  document.getElementById("paint-buy").textContent=r.paintBuy.label;
+  document.getElementById("primer-buy").textContent=document.getElementById("primerOn").checked?r.primerBuy.label:"No primer";
+  document.getElementById("paint-exact").textContent=system==="metric"
+    ?"Exact need: "+fmt(r.paintExact,2)+" litres of paint."
+    :"Exact need: "+fmt(r.paintExact,2)+" gallons ("+fmt(r.paintExact*4,2)+" quarts) of paint.";
+  document.getElementById("primer-exact").textContent=!document.getElementById("primerOn").checked?"Primer switched off."
+    :(system==="metric"?"Exact need: "+fmt(r.primerExact,2)+" litres of primer."
+    :"Exact need: "+fmt(r.primerExact,2)+" gallons ("+fmt(r.primerExact*4,2)+" quarts) of primer.");
+  document.getElementById("r-area").textContent=fmt(r.area,1)+au;
+  document.getElementById("r-doors").textContent=fmt(r.doorsArea,1)+au;
+  document.getElementById("r-drawers").textContent=fmt(r.drawersArea,1)+au;
+  document.getElementById("r-frames").textContent=fmt(r.framesArea,1)+au;
+  document.getElementById("r-extra").textContent=fmt(r.extraArea,1)+au;
+  var cr=document.getElementById("cost-row");
+  if(r.cost!==null){cr.style.display="";document.getElementById("r-cost").textContent=(system==="metric"?"":"$")+fmt(r.cost,2);}
+  else cr.style.display="none";
+}
+function setVal(id,v,d){var e=document.getElementById(id);if(e.value!=="")e.value=fmt(parseFloat(e.value)*v,d);}
+function setSystem(s){
+  if(s===system)return;
+  var toMetric=(s==="metric");
+  ["doorW","doorH","drawerW","drawerH"].forEach(function(id){setVal(id,toMetric?2.54:1/2.54,1);});
+  setVal("extraArea",toMetric?0.092903:1/0.092903,2);
+  ["coverage","primerCoverage"].forEach(function(id){setVal(id,toMetric?0.02454:1/0.02454,1);});
+  ["price","primerPrice"].forEach(function(id){setVal(id,toMetric?1.05669:1/1.05669,2);});
+  system=s;
+  document.getElementById("btn-us").classList.toggle("active",!toMetric);
+  document.getElementById("btn-metric").classList.toggle("active",toMetric);
+  document.querySelectorAll(".len-unit").forEach(function(e){e.textContent=toMetric?"cm":"in";});
+  document.querySelectorAll(".area-unit").forEach(function(e){e.textContent=toMetric?"m\u00b2":"sq ft";});
+  document.querySelectorAll(".cov-unit").forEach(function(e){e.textContent=toMetric?"m\u00b2 per litre":"sq ft per gallon";});
+  document.querySelectorAll(".price-unit").forEach(function(e){e.textContent=toMetric?"litre":"quart";});
+  update();
+}
+F.forEach(function(id){document.getElementById(id).addEventListener("input",update);});
+document.getElementById("primerOn").addEventListener("change",update);
+document.getElementById("method").addEventListener("change",function(){
+  document.getElementById("wastePct").value=this.value;update();});
+document.getElementById("btn-us").addEventListener("click",function(){setSystem("us");});
+document.getElementById("btn-metric").addEventListener("click",function(){setSystem("metric");});
+update();
+</script>
+</main>
+<footer class="site-footer">
+<nav aria-label="Footer">
+<a href="index.html">Cabinet Paint Calculator</a>
+<a href="how-much-paint-for-kitchen-cabinets.html">How Much Paint for Kitchen Cabinets</a>
+<a href="cabinet-paint-coverage-chart.html">Coverage Chart</a>
+<a href="primer-for-kitchen-cabinets.html">Primer Guide</a>
+<a href="spray-vs-brush-cabinet-paint.html">Spray vs Brush</a>
+<a href="cabinet-paint-cost.html">Cost Guide</a>
+</nav>
+<nav aria-label="Legal">
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms</a>
+<a href="disclaimer.html">Disclaimer</a>
+</nav>
+<p>Estimates only — always check the coverage printed on your own paint can. Cabinet Paint Calculator is an independent tool and is not affiliated with any paint brand or retailer.</p>
+</footer>
+</body>
+</html>
