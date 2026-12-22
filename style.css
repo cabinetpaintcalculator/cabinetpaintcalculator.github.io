@@ -50,6 +50,17 @@ a{color:#7a4a12}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:12px}
 .site-footer a{color:#f4e8c8;text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
+.sister-label{color:var(--brass2);font-weight:600}
 .check{display:flex;gap:10px;align-items:center;font-family:'Segoe UI',system-ui,sans-serif;margin:12px 0}
 .check input{width:auto}
 @media(max-width:1020px){.site-header{flex-wrap:wrap}.main-nav{flex-wrap:wrap;margin-left:0}}
+
+.btn{background:var(--plum);color:#fff;border:2px solid var(--plum);border-radius:8px;padding:9px 18px;font-size:.95rem;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--plum2)}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
+.btn-ghost{background:transparent;color:var(--plum);border:2px solid var(--brass)}
+@media print{
+  .site-header,.site-footer,.toggle,.result-actions,main>section:not(.calc-grid){display:none!important}
+  body{background:#fff}
+  .calc-grid{display:block}
+}

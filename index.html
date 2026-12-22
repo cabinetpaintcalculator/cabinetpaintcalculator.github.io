@@ -110,6 +110,11 @@
 <tr><td>Extra area</td><td id="r-extra"></td></tr>
 <tr id="cost-row" style="display:none"><td>Estimated material cost</td><td id="r-cost"></td></tr>
 </table>
+<div class="result-actions">
+<button type="button" class="btn" id="copy-result">Copy result</button>
+<button type="button" class="btn btn-ghost" id="print-result">Print result</button>
+<span class="note" id="copy-status" role="status"></span>
+</div>
 <p class="note">Rounded up to whole cans you can actually buy. Having a little left over is deliberate — it covers touch-ups and the odd extra coat on a door that did not hide.</p>
 </section>
 </div>
@@ -285,6 +290,32 @@ document.getElementById("method").addEventListener("change",function(){
   document.getElementById("wastePct").value=this.value;update();});
 document.getElementById("btn-us").addEventListener("click",function(){setSystem("us");});
 document.getElementById("btn-metric").addEventListener("click",function(){setSystem("metric");});
+function resultText(){
+  var lines=["Cabinet Paint Calculator result",
+    "Cabinet paint to buy: "+document.getElementById("paint-buy").textContent,
+    document.getElementById("paint-exact").textContent,
+    "Primer to buy: "+document.getElementById("primer-buy").textContent,
+    document.getElementById("primer-exact").textContent,
+    "Paintable area per coat: "+document.getElementById("r-area").textContent];
+  var cr=document.getElementById("cost-row");
+  if(cr.style.display!=="none")lines.push("Estimated material cost: "+document.getElementById("r-cost").textContent);
+  lines.push("Calculated at https://cabinetpaintcalculator.github.io/");
+  return lines.join("\n");
+}
+document.getElementById("copy-result").addEventListener("click",function(){
+  var text=resultText(),status=document.getElementById("copy-status");
+  function done(){status.textContent="Copied!";}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){status.textContent="Copy failed — select the result text manually.";}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+});
+document.getElementById("print-result").addEventListener("click",function(){window.print();});
 update();
 </script>
 </main>
