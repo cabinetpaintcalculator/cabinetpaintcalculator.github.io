@@ -2,12 +2,12 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--ivory);line-height:1.65}
 h1,h2,h3,.brand,.btn,.result-big{font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
-.site-header{background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff;padding:14px 20px;border-bottom:4px solid var(--brass)}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:1.35rem;letter-spacing:.02em}
+.site-header{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff;padding:14px 20px;border-bottom:4px solid var(--brass)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:1.2rem;letter-spacing:.02em;flex-shrink:0;white-space:nowrap}
 .brand strong{color:var(--brass2)}
 .brand-logo{height:52px;width:auto;background:#fff;border-radius:10px;padding:3px;flex:none}
-.main-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-family:'Segoe UI',system-ui,sans-serif;font-size:.95rem}
-.main-nav a{color:#f0e2f2;text-decoration:none;padding:4px 2px}
+.main-nav{display:flex;flex-wrap:nowrap;gap:6px 14px;margin:0 0 0 auto;font-family:'Segoe UI',system-ui,sans-serif;font-size:.9rem}
+.main-nav a{color:#f0e2f2;text-decoration:none;padding:4px 2px;white-space:nowrap}
 .main-nav a:hover{color:var(--brass2);text-decoration:underline}
 main{max-width:1020px;margin:0 auto;padding:28px 18px 48px}
 .hero{text-align:center;padding:18px 10px 6px}
@@ -52,3 +52,4 @@ a{color:#7a4a12}
 .site-footer a:hover{text-decoration:underline}
 .check{display:flex;gap:10px;align-items:center;font-family:'Segoe UI',system-ui,sans-serif;margin:12px 0}
 .check input{width:auto}
+@media(max-width:1020px){.site-header{flex-wrap:wrap}.main-nav{flex-wrap:wrap;margin-left:0}}
